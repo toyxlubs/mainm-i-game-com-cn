@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>爱游戏 · 知识库入口</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2f7f9;
+            color: #1f2e3a;
+            line-height: 1.6;
+            padding: 1.5rem 1rem 2.5rem;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* 标题 & 导航感 */
+        .hero {
+            margin-bottom: 2.8rem;
+            border-bottom: 1px solid #cce3e8;
+            padding-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 550;
+            letter-spacing: -0.01em;
+            color: #0c4f5c;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #4d727e;
+            background: #dceef2;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-left: 0.2rem;
+        }
+
+        .hero p {
+            margin-top: 0.6rem;
+            font-size: 1.05rem;
+            color: #2f4e59;
+            max-width: 700px;
+        }
+
+        /* 网格卡片 —— 知识库目录感 */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.6rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 620px) {
+            .grid-2col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.6rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 30, 35, 0.04), 0 1px 3px rgba(0, 45, 50, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            border: 1px solid #dae9ed;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 55, 60, 0.07);
+            border-color: #b3d5dd;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 550;
+            color: #0b4d59;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card h3::before {
+            content: "∷";
+            font-size: 1.1rem;
+            color: #3d8b9b;
+            font-weight: 300;
+        }
+
+        .card p, .card li {
+            font-size: 0.98rem;
+            color: #2c4b55;
+        }
+
+        .card ul, .card ol {
+            padding-left: 1.2rem;
+            margin-top: 0.3rem;
+        }
+
+        .card li {
+            margin-bottom: 0.4rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0f0f4;
+            color: #145a68;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            margin-right: 0.3rem;
+        }
+
+        /* 提示区块 - 柔和蓝绿 */
+        .notice-box {
+            background: #e4f3f7;
+            border-left: 5px solid #2b8b9e;
+            border-radius: 18px;
+            padding: 1.4rem 1.6rem;
+            margin: 2.2rem 0 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 0.8rem 1.2rem;
+        }
+
+        .notice-box .icon {
+            font-size: 1.4rem;
+            line-height: 1;
+            color: #1f7a8a;
+        }
+
+        .notice-box .content {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .notice-box .content p {
+            margin-bottom: 0.25rem;
+            color: #144e5a;
+        }
+
+        .notice-box .content a {
+            color: #0d5f6e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
+            font-weight: 500;
+        }
+
+        .notice-box .content a:hover {
+            color: #083a44;
+            text-decoration-color: #2f95aa;
+        }
+
+        /* FAQ 摘要 —— 简洁折叠感 */
+        .faq-group {
+            margin: 2.5rem 0 1.8rem;
+            background: #ffffffd9;
+            border-radius: 24px;
+            padding: 1.2rem 1.4rem 1.4rem;
+            border: 1px solid #d3e6ec;
+        }
+
+        .faq-group h4 {
+            font-size: 1.1rem;
+            font-weight: 540;
+            color: #0b5c6b;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #deeef3;
+            padding: 0.7rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 530;
+            color: #164d59;
+            font-size: 0.98rem;
+        }
+
+        .faq-a {
+            color: #356773;
+            font-size: 0.92rem;
+            margin-top: 0.2rem;
+            padding-left: 0.5rem;
+        }
+
+        .faq-a a {
+            color: #1b778b;
+            text-decoration: underline dotted 1.5px;
+        }
+
+        /* 相关信息区 */
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            margin: 1.8rem 0 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed #bdd7df;
+        }
+
+        .related-links span {
+            color: #336d7a;
+            font-size: 0.9rem;
+        }
+
+        .related-links a {
+            color: #0a5e6e;
+            text-decoration: none;
+            border-bottom: 1px solid #b0d1db;
+            padding-bottom: 1px;
+        }
+
+        .related-links a:hover {
+            border-bottom-color: #1b7c90;
+            color: #043d49;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            margin-top: 3.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #60838f;
+            border-top: 1px solid #d1e3e9;
+            padding-top: 1.5rem;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            .notice-box {
+                padding: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero -->
+    <div class="hero">
+        <h1>
+            🗂️ 爱游戏·知识库
+            <small>日常查询</small>
+        </h1>
+        <p>从玩法对照到版本延伸，做你身边的游戏信息速查页。不只索引，更提供轻量的阅读线索。</p>
+    </div>
+
+    <!-- 网格卡片：目录感布局 -->
+    <div class="grid-2col">
+        <div class="card">
+            <h3>玩法对照表</h3>
+            <p>快速比较不同模式、养成线、活动周期。适合寻找差异点或确认版本变动。</p>
+            <ul>
+                <li>阵营与职业分类</li>
+                <li>周常 / 月度挑战轮替</li>
+                <li>资源产出效率参考</li>
+            </ul>
+            <span class="tag">对照</span><span class="tag">效率</span>
+        </div>
+        <div class="card">
+            <h3>延伸阅读</h3>
+            <p>社区观察、机制解析、版本回顾。碎片时间也能获得实用背景。</p>
+            <ul>
+                <li>角色搭配思路</li>
+                <li>活动剧情时间线</li>
+                <li>隐藏成就触发条件</li>
+            </ul>
+            <span class="tag">解析</span><span class="tag">剧情</span>
+        </div>
+        <div class="card">
+            <h3>查询索引</h3>
+            <p>常用数值、道具用途、兑换列表。方便做日常规划与储备。</p>
+            <ul>
+                <li>货币与兑换优先级</li>
+                <li>限时商店刷新表</li>
+                <li>材料转化路径</li>
+            </ul>
+            <span class="tag">速查</span><span class="tag">规划</span>
+        </div>
+        <div class="card">
+            <h3>边角提示</h3>
+            <p>容易被忽略的细节、冷知识、界面小技巧。让日常操作更顺手。</p>
+            <ul>
+                <li>隐藏排序与过滤</li>
+                <li>快捷跳转路径</li>
+                <li>通知设置推荐</li>
+            </ul>
+            <span class="tag">技巧</span><span class="tag">冷门</span>
+        </div>
+    </div>
+
+    <!-- 提示区（嵌入链接） -->
+    <div class="notice-box">
+        <div class="icon">📌</div>
+        <div class="content">
+            <p><strong>一站式信息入口</strong> · 如果你希望获得更完整的官方资料、最新活动与公告，可以直接访问 <a href="https://mainm-i-game.com.cn">爱游戏</a>，那里聚合了更全面的内容与更新动态。</p>
+            <p style="margin-top:0.3rem; opacity:0.85;">本站为知识类索引页，不存储用户数据，仅作日常参考。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 （生活化）-->
+    <div class="faq-group">
+        <h4>❓ 常见延伸 · 快速对照</h4>
+        <div class="faq-item">
+            <div class="faq-q">日常任务优先级怎么调整？</div>
+            <div class="faq-a">通常根据版本掉落加成调整，推荐先完成限时委托，再补常驻。具体可参考 <a href="https://mainm-i-game.com.cn">爱游戏</a> 的日程推荐。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">新活动是否需要提前囤积资源？</div>
+            <div class="faq-a">多数活动会提供试用或独立代币，但部分需要消耗体力/钥匙。建议保留一定缓冲，不需要过度焦虑。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">哪些功能容易 overlooked ？</div>
+            <div class="faq-a">例如收藏夹批量管理、隐藏称号预览、以及部分界面的长按操作。花几分钟翻一翻设置也许有惊喜。</div>
+        </div>
+    </div>
+
+    <!-- 相关信息区 -->
+    <div class="related-links">
+        <span>📎 相关信息</span>
+        <a href="https://mainm-i-game.com.cn">爱游戏</a>
+        <span>·</span>
+        <span>🔍 版本对照 ·</span>
+        <span>📅 活动时间线 ·</span>
+        <span>🧩 小工具推荐</span>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <span>✱ 日常参考 · 保持好奇</span> <span style="margin:0 0.4rem;">｜</span>
+        <span>内容仅供参考，请以实际页面为准</span>
+    </div>
+
+</div>
+</body>
+</html>
