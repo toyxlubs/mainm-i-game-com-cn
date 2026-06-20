@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>百家乐 · 简明知识库</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
+    body { background: #f3f7fc; color: #1a2e3f; line-height: 1.6; padding: 2rem 1rem; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+    .page { max-width: 1200px; width: 100%; }
+
+    /* 网格卡片基调 — 蓝绿色点缀 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 80, 80, 0.04), 0 0 0 1px rgba(0, 140, 140, 0.06);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 110, 110, 0.08), 0 0 0 1px #0b8f8f22; }
+    .card-icon { font-size: 2.2rem; line-height: 1; margin-bottom: 0.75rem; color: #0f8b8b; }
+    .card h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; color: #0b4f4f; letter-spacing: -0.01em; }
+    .card p { font-size: 0.95rem; color: #2b4a5a; margin-bottom: 0.75rem; }
+    .card .tag { font-size: 0.75rem; background: #e6f3f3; color: #0b6f6f; padding: 0.2rem 0.8rem; border-radius: 40px; display: inline-block; width: fit-content; margin-top: auto; }
+
+    /* hero 区 */
+    .hero {
+      background: linear-gradient(145deg, #dff0f0 0%, #c8e4e4 100%);
+      border-radius: 36px;
+      padding: 2.8rem 2.5rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero h1 { font-size: 2.4rem; font-weight: 650; color: #083b3b; letter-spacing: -0.02em; line-height: 1.2; max-width: 70%; }
+    .hero h1 span { background: #0f8b8b; color: white; display: inline-block; padding: 0 0.5rem; border-radius: 60px; font-size: 1.2rem; vertical-align: middle; margin-left: 0.2rem; }
+    .hero-desc { margin-top: 0.8rem; font-size: 1rem; color: #1f4d4d; max-width: 70%; }
+    .hero-note { background: #ffffffcc; backdrop-filter: blur(2px); border-radius: 60px; padding: 0.6rem 1.4rem; font-size: 0.9rem; color: #124f4f; border: 1px solid #b3d8d8; }
+
+    /* 说明区 + 提示区 双栏 */
+    .info-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 2.2rem 0 1.8rem;
+    }
+    .info-box {
+      flex: 2;
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 90, 90, 0.03);
+      border-left: 6px solid #0f8b8b;
+    }
+    .info-box h2 { font-size: 1.5rem; font-weight: 600; color: #094949; margin-bottom: 0.8rem; }
+    .info-box p { margin-bottom: 0.75rem; color: #1e3e4a; }
+    .info-box a { color: #0b7a7a; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+    .info-box a:hover { color: #044e4e; }
+
+    .tip-box {
+      flex: 1.2;
+      background: #fcffff;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      border: 1px solid #cde5e5;
+      box-shadow: 0 4px 12px rgba(0, 90, 90, 0.03);
+    }
+    .tip-box h2 { font-size: 1.3rem; font-weight: 600; color: #146b6b; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.4rem; }
+    .tip-box ul { list-style: none; }
+    .tip-box li { padding: 0.5rem 0; border-bottom: 1px solid #d9eeee; font-size: 0.95rem; color: #1b4a4a; display: flex; gap: 0.5rem; }
+    .tip-box li::before { content: "•"; color: #0f8b8b; font-weight: bold; }
+
+    /* 相关区 + FAQ 摘要卡片 */
+    .related-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+    .related-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 6px 16px rgba(0, 70, 70, 0.03);
+    }
+    .related-card h3 { font-size: 1.2rem; font-weight: 600; color: #094949; margin-bottom: 0.5rem; border-bottom: 2px solid #b3dbdb; padding-bottom: 0.3rem; display: inline-block; }
+    .related-card p, .related-card li { font-size: 0.95rem; color: #1b3c47; }
+    .related-card ul { list-style: none; margin-top: 0.5rem; }
+    .related-card li { padding: 0.3rem 0; padding-left: 0.8rem; border-left: 4px solid #c8e4e4; margin-bottom: 0.3rem; }
+
+    /* 底部 */
+    .footnote {
+      margin: 3rem 0 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5f7e7e;
+      border-top: 1px solid #c8dbdb;
+      padding-top: 2rem;
+    }
+
+    /* 移动端调整 */
+    @media (max-width: 700px) {
+      body { padding: 1.2rem 0.8rem; }
+      .hero { padding: 1.8rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .hero h1 { font-size: 1.8rem; max-width: 100%; }
+      .hero-desc { max-width: 100%; }
+      .hero-note { align-self: flex-start; }
+      .info-highlight { flex-direction: column; }
+      .related-area { grid-template-columns: 1fr; }
+      .grid-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero 简明指南入口 -->
+  <div class="hero">
+    <div>
+      <h1>百家乐 · 简明知识库 <span>指南</span></h1>
+      <div class="hero-desc">一份温和、清晰的桌面参考，帮助你了解基础规则、常见术语与访问边界。</div>
+    </div>
+    <div class="hero-note">🧭 持续更新 · 2025</div>
+  </div>
+
+  <!-- 网格卡片：特点 + 场景 -->
+  <div class="grid-cards">
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>规则一页通</h3>
+      <p>庄、闲、和——三大基础下注区域，补牌规则与赔率速查。适合新手快速建立知识框架。</p>
+      <span class="tag">入门必读</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎲</div>
+      <h3>常见玩法场景</h3>
+      <p>线下桌台节奏、线上即时对局、免费练习模式，不同场景下的策略侧重与注意事项。</p>
+      <span class="tag">场景对照</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>访问提醒</h3>
+      <p>选择正规平台、注意资金安全、设置时间与预算边界。健康参与永远比单次结果更重要。</p>
+      <span class="tag">安全须知</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h3>术语小词典</h3>
+      <p>「路单」「长龙」「跳」「对子」…… 快速查阅百家乐常用术语，告别迷茫。</p>
+      <span class="tag">术语库</span>
+    </div>
+  </div>
+
+  <!-- 说明区 + 提示区 -->
+  <div class="info-highlight">
+    <div class="info-box">
+      <h2>📌 从简明指南开始</h2>
+      <p>很多朋友第一次接触时，容易被复杂的补牌规则或路单图弄晕。其实你只需要理解：<strong>每局只有庄、闲两方比点数</strong>，9 点最大，8 点次之，其余按点数计算。你可以在 <a href="https://svip-baijiale.com">百家乐</a> 的知识页面找到详细拆解，包括每一步补牌逻辑与概率简表。</p>
+      <p>另外，建议先花 10 分钟浏览“常见误区”部分，比如“庄家必中”或“连续长龙必断”都不属于科学判断——了解随机性，才能更从容。</p>
+      <p style="margin-top: 0.6rem;">🔹 本知识库专注信息整理，不提供任何投注建议或保证。</p>
+    </div>
+    <div class="tip-box">
+      <h2>💡 访问提醒</h2>
+      <ul>
+        <li>参与前确认平台资质与口碑，避免信息泄露</li>
+        <li>每次设定预算上限，不追逐损失</li>
+        <li>使用练习模式熟悉流程，再考虑真实对局</li>
+        <li>定期休息，保持清醒判断力</li>
+        <li>若感到压力或失控，请暂停并寻求支持</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 相关信息区：FAQ摘要 + 资源 -->
+  <div class="related-area">
+    <div class="related-card">
+      <h3>❓ 常见问题摘要</h3>
+      <ul>
+        <li><strong>什么是“天然赢家”？</strong> 前两张牌点数为 8 或 9 即直接比牌，不再补牌。</li>
+        <li><strong>“和”值得下注吗？</strong> 赔率高但概率低，通常建议作为小额娱乐选项。</li>
+        <li><strong>线上与线下规则一样吗？</strong> 基本一致，但线上补牌自动进行，节奏更快。</li>
+        <li><strong>路单怎么看？</strong> 红蓝圆点记录庄闲结果，辅助观察趋势，但不对未来做预测。</li>
+      </ul>
+    </div>
+    <div class="related-card">
+      <h3>📎 相关信息</h3>
+      <p style="margin-top: 0.3rem;">• 百家乐历史演变：起源于意大利，后风行于法国及亚洲。</p>
+      <p>• 常见下注策略：平注、倍注、反倍注…… 每种都有局限性，务必理解风险。</p>
+      <p>• 更多深度文章与概率分析，可参考 <a href="https://svip-baijiale.com" style="color:#0b7a7a; text-decoration: underline;">百家乐</a> 的知识分区，内容持续增补。</p>
+      <p style="margin-top: 0.6rem; font-size:0.9rem;">⏳ 本站不存储任何资金，仅提供信息参考。</p>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footnote">
+    <p>保持了解，保持轻松。本页内容仅供个人学习参考，不构成任何操作邀请。</p>
+  </div>
+
+</div>
+</body>
+</html>
