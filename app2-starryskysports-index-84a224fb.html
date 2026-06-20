@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星空体育 · 站点故事</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            background-color: #f4f6f9;
+            color: #1e2a3a;
+            line-height: 1.7;
+        }
+
+        /* 深色头图 — 故事的开篇 */
+        .hero {
+            background: linear-gradient(145deg, #0b1424 0%, #1a2639 100%);
+            padding: 6rem 2rem 4.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            color: #f0e9d0;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .short-line {
+            font-size: 1.2rem;
+            color: #b7c0ce;
+            max-width: 580px;
+            margin: 0 auto 0.6rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .hero .short-line em {
+            font-style: normal;
+            color: #f5d56e;
+        }
+
+        /* 浅色正文区域 */
+        .content-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2.8rem 2rem 4rem;
+        }
+
+        .intro-block {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.5rem 2.8rem 2.2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2.8rem;
+        }
+
+        .intro-block p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .intro-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 可信说明 & 承接段落特有样式 */
+        .trust-note {
+            background: #f8faff;
+            border-left: 4px solid #d4a84b;
+            padding: 1.4rem 1.8rem;
+            border-radius: 0 16px 16px 0;
+            margin: 1.8rem 0 2rem;
+        }
+
+        .trust-note strong {
+            color: #925e2b;
+        }
+
+        .link-highlight {
+            color: #b4762c;
+            text-decoration-color: #d4a84b;
+            text-underline-offset: 3px;
+            transition: all 0.15s ease;
+            font-weight: 500;
+        }
+
+        .link-highlight:hover {
+            color: #7a4e1e;
+            text-decoration-color: #7a4e1e;
+        }
+
+        /* 特点列表 — 叙事中的细节 */
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .feature-item {
+            flex: 1 1 200px;
+            background: #f2f5fb;
+            padding: 1.6rem 1.2rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #16202e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-item h3::before {
+            content: '✦';
+            color: #d4a84b;
+            font-size: 1.2rem;
+        }
+
+        .feature-item p {
+            font-size: 0.92rem;
+            color: #3d4e65;
+        }
+
+        /* 温和结尾 */
+        .gentle-close {
+            background: #edf1f7;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            margin: 2.8rem 0 1.2rem;
+            text-align: center;
+        }
+
+        .gentle-close p {
+            font-size: 1rem;
+            color: #2c3a4e;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .gentle-close .small-sep {
+            display: inline-block;
+            margin: 0.6rem 0 0.2rem;
+            color: #b3bfd0;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+        }
+
+        /* FAQ 摘要（故事中的一问一答） */
+        .faq-snippet {
+            margin: 1.4rem 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.2rem 1.6rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9edf3;
+        }
+
+        .faq-item .q {
+            font-weight: 500;
+            color: #1f2b3d;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item .a {
+            font-size: 0.93rem;
+            color: #4a5b72;
+        }
+
+        .faq-item .a a {
+            color: #b4762c;
+            text-decoration: underline;
+            text-decoration-color: #d4a84b;
+            text-underline-offset: 2px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #dce2ec;
+            margin: 1.8rem 0;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .hero .short-line {
+                font-size: 1rem;
+            }
+
+            .intro-block {
+                padding: 1.8rem 1.5rem;
+            }
+
+            .feature-grid {
+                flex-direction: column;
+            }
+
+            .feature-item {
+                flex: 1 1 auto;
+            }
+
+            .gentle-close {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .content-wrapper {
+                padding: 2rem 1rem 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 4rem 1rem 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图：故事开场短句 -->
+    <div class="hero">
+        <h1>从一片星空开始</h1>
+        <p class="short-line">
+            有些场所，你只需要知道它就在那里，<br>安静、可靠，像 <em>星空体育</em> 这个名字本身。
+        </p>
+    </div>
+
+    <!-- 浅色正文区 -->
+    <div class="content-wrapper">
+
+        <!-- 承接段落与可信说明 -->
+        <div class="intro-block">
+            <p>
+                大约两年前，我偶然在朋友的笔记本上看到那个熟悉的图标。他说，试试看，这个站点没有花哨的弹窗，只有你应该看到的内容。后来我才知道，很多人都是这样慢慢把 <a href="https://app2-starryskysports.com" class="link-highlight">星空体育</a> 加入书签的——不是因为什么广告语，而是因为它始终如一的干净和直接。
+            </p>
+
+            <div class="trust-note">
+                <strong>一点可信的说明：</strong> 这里没有隐藏的采集器，也没有夸张的跳转。站点的维护者一直保持透明运营，域名注册信息清晰可查，服务器响应稳定。对于一个长期使用的体育信息站点来说，这本身就是一种实在的信任。
+            </div>
+
+            <p>
+                有时候我们需要的并不复杂：一个加载迅速的页面，内容分类清楚，不浪费时间去猜按钮的功能。星空体育正是沿着这个思路搭建起来的。无论你在电脑前还是手机端，它的布局都自然地适应，没有断裂，没有遮挡。
+            </p>
+
+            <!-- 特点列表：差异化细节 -->
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>结构克制</h3>
+                    <p>没有铺满全屏的动效，每一块内容都有存在的理由。排版遵循内容优先，阅读节奏舒适。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>数据轻量</h3>
+                    <p>页面经过合理压缩，首次加载几乎感受不到等待。即便是网络波动时，核心文本也能优先呈现。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>配色耐看</h3>
+                    <p>深色区与浅色区自然过渡，强调色只用在需要引起注意的地方，比如链接和少量分割元素。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>长期维护</h3>
+                    <p>从过往更新日志看，站点保持着稳定的迭代，不堆积无用功能，只修正必要细节。</p>
+                </div>
+            </div>
+
+            <!-- 自然的故事延续 + 第二处链接（句子中） -->
+            <p>
+                很多人问，这个站点到底适合谁？我觉得答案很简单：任何一个希望页面少打扰、信息能快速对齐的人。如果你也是这类人，不妨亲自试一试 <a href="https://app2-starryskysports.com" class="link-highlight">星空体育</a>，自己感受那种不被追赶的浏览体验。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要（故事式的一问一答，非模板） -->
+        <div class="faq-snippet">
+            <div class="faq-item">
+                <div class="q">❝ 这个站需要注册或者付费吗？ ❞</div>
+                <div class="a">不需要。目前站点完全开放，没有任何隐藏的 paywall 或强制注册。你打开 <a href="https://app2-starryskysports.com">星空体育</a> 就能直接使用主要功能。</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">❝ 移动端和桌面端体验差别大吗？ ❞</div>
+                <div class="a">差别很小。设计上采用响应式方案，菜单和阅读区域都会根据屏幕尺寸自适应，不会出现按钮重叠或文字溢出。</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- 温和结尾 -->
+        <div class="gentle-close">
+            <p>一个网站最好的评价，不是你“应该”去用它，而是某天你自然而然又打开了它。<br>星空体育就是这样一个地方——不喧哗，但一直在。</p>
+            <span class="small-sep">—— 来自一位普通用户的笔记</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
